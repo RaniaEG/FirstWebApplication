@@ -1,0 +1,12 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "Edit User";
+}
+<h2>Edit User</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div><label>First Name</label><input name="firstName" value="@Model.FirstName" /></div>
+    <div><label>Last Name</label><input name="lastName" value="@Model.LastName" /></div>
+    <div><label>Email</label><input name="email" value="@Model.Email" /></div>
+    <button type="submit">Save</button>
+</form>

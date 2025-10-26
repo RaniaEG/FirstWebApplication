@@ -1,0 +1,19 @@
+@model IEnumerable<Obstacle>
+@{
+    ViewData["Title"] = "Approved Obstacles";
+}
+<h2>Approved Obstacles (Global)</h2>
+<table>
+    <thead><tr><th>Id</th><th>Name</th><th>Height</th><th>Status</th></tr></thead>
+    <tbody>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.Id</td>
+            <td>@o.ObstacleName</td>
+            <td>@o.ObstacleHeight</td>
+            <td>@o.Status</td>
+        </tr>
+    }
+    </tbody>
+</table>

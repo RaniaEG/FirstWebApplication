@@ -1,0 +1,24 @@
+@model IEnumerable<Obstacle>
+@{
+    ViewData["Title"] = "Pending Obstacles";
+}
+<h2>Pending Obstacles</h2>
+<table>
+    <thead>
+        <tr><th>Id</th><th>Name</th><th>Height</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.Id</td>
+            <td>@o.ObstacleName</td>
+            <td>@o.ObstacleHeight</td>
+            <td>@o.Status</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@o.Id">Details</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

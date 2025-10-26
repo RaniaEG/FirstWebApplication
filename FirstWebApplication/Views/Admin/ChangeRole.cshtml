@@ -1,0 +1,16 @@
+@model ApplicationUser
+@{
+    ViewData["Title"] = "Change Role";
+    var roles = (string[])ViewBag.AllRoles;
+}
+<h2>Change Role for @Model.Email</h2>
+<form asp-action="ChangeRole" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <select name="role">
+        @foreach (var r in roles)
+        {
+            <option value="@r">@r</option>
+        }
+    </select>
+    <button type="submit">Save</button>
+</form>

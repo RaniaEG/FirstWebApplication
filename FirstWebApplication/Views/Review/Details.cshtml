@@ -1,0 +1,20 @@
+@model Obstacle
+@{
+    ViewData["Title"] = "Review Obstacle";
+}
+<h2>Review Obstacle #@Model.Id</h2>
+<dl>
+    <dt>Name</dt><dd>@Model.ObstacleName</dd>
+    <dt>Height</dt><dd>@Model.ObstacleHeight</dd>
+    <dt>Description</dt><dd>@Model.ObstacleDescription</dd>
+    <dt>Status</dt><dd>@Model.Status</dd>
+</dl>
+<form asp-action="Approve" method="post" style="display:inline">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit">Approve</button>
+</form>
+<form asp-action="Reject" method="post" style="display:inline">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <input type="text" name="feedback" placeholder="Feedback" />
+    <button type="submit">Reject</button>
+</form>

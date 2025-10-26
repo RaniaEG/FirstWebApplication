@@ -1,0 +1,27 @@
+@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Users";
+}
+<h2>Users</h2>
+<p><a asp-controller="Account" asp-action="Register">Create User</a></p>
+<table>
+    <thead><tr><th>Name</th><th>Email</th><th>Approved</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.FirstName @u.LastName</td>
+            <td>@u.Email</td>
+            <td>@u.IsApproved</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@u.Id">Edit</a> |
+                <a asp-action="ChangeRole" asp-route-id="@u.Id">Role</a> |
+                <form asp-action="Approve" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@u.Id" />
+                    <button type="submit">Approve</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
